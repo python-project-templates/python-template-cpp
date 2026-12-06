@@ -82,7 +82,7 @@ search = "VERSION {current_version}"
 replace = "VERSION {new_version}"
 
 [tool.cibuildwheel]
-build = "cp311-* cp312-* cp313-*"
+build = "cp311-* cp312-* cp313-* cp314-*"
 test-command = "pytest -vvv {project}/python_template_cpp/tests"
 test-extras = "develop"
 
@@ -145,13 +145,13 @@ expected-headers = ["python_template_cpp/include/python_template_cpp/python_temp
 header-symbol-prefix = "python_template_cpp_"
 expected-abi-strings = ["PYTHON_TEMPLATE_CPP_ABI_VERSION 1"]
 
-# The pybind11 extension, linked against the library by default (library-source = bundled).
 [[tool.hatch.build.hooks.hatch-cpp.libraries]]
 name = "python_template_cpp/extension"
+binding = "pybind11"
 sources = ["cpp/python/extension.cpp"]
 include-dirs = ["python_template_cpp/include"]
-binding = "pybind11"
 depends = ["python_template_cpp/lib/libpython_template_cpp"]
+
 
 [tool.hatch.build.targets.sdist]
 exclude = ["*.dll", "*.dylib", "*.so", "*.pyd"]
