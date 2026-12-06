@@ -175,7 +175,7 @@
 <h2>C ABI<a class="headerlink" href="#c-abi" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">cpp/python-template-cpp</span></code> builds <code class="docutils literal notranslate"><span class="pre">libpython_template_cpp</span></code>, a C ABI over the C++ code, declared in
 <code class="docutils literal notranslate"><span class="pre">python_template_cpp/include/python_template_cpp/python_template_cpp.h</span></code>. Wheels ship the library under <code class="docutils literal notranslate"><span class="pre">python_template_cpp/lib</span></code> and
-the header under <code class="docutils literal notranslate"><span class="pre">python_template_cpp/include/python_template_cpp</span></code>, and the pybind11 extension in <code class="docutils literal notranslate"><span class="pre">cpp/python</span></code> links
+the header under <code class="docutils literal notranslate"><span class="pre">python_template_cpp/include/python_template_cpp</span></code>, and the Python extension in <code class="docutils literal notranslate"><span class="pre">cpp/python</span></code> links
 against the library. The tests compile a C program against the installed package. Other
 projects build against the installed wheel with <code class="docutils literal notranslate"><span class="pre">python_template_cpp.get_include()</span></code>,
 <code class="docutils literal notranslate"><span class="pre">get_library_dirs()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_libraries()</span></code>, and <code class="docutils literal notranslate"><span class="pre">get_prefix()</span></code>.</p>

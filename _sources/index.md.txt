@@ -24,7 +24,7 @@ A C++-Python project template
 
 `cpp/python-template-cpp` builds `libpython_template_cpp`, a C ABI over the C++ code, declared in
 `python_template_cpp/include/python_template_cpp/python_template_cpp.h`. Wheels ship the library under `python_template_cpp/lib` and
-the header under `python_template_cpp/include/python_template_cpp`, and the pybind11 extension in `cpp/python` links
+the header under `python_template_cpp/include/python_template_cpp`, and the Python extension in `cpp/python` links
 against the library. The tests compile a C program against the installed package. Other
 projects build against the installed wheel with `python_template_cpp.get_include()`,
 `get_library_dirs()`, `get_libraries()`, and `get_prefix()`.
