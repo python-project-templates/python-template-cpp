@@ -78,15 +78,15 @@ jobs:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions-ext/python/setup@bf990e4d74d241214e633019febd122150d7d679
+        uses: actions-ext/python/setup@4a303a634e964a99feaca37806f9eac152ebcfaf
         with:
           version: ${{ matrix.python.version }}
 
       - name: Setup C++
-        uses: actions-ext/cpp/setup@af7848575f1ffbc73c596660554886c97580b4ad
+        uses: actions-ext/cpp/setup@7b504cd00848b5735111e26a6767f079efa42b24
 
       - name: Setup vcpkg cache
-        uses: actions-ext/cpp/setup-vcpkg-cache@af7848575f1ffbc73c596660554886c97580b4ad
+        uses: actions-ext/cpp/setup-vcpkg-cache@7b504cd00848b5735111e26a6767f079efa42b24
 
       - name: Install dependencies
         run: make develop
@@ -177,13 +177,13 @@ jobs:
         if: matrix.platform.name == 'ubuntu-24.04' && matrix.python.primary
 
       - name: Test wheel
-        uses: actions-ext/python/test-wheel@bf990e4d74d241214e633019febd122150d7d679
+        uses: actions-ext/python/test-wheel@4a303a634e964a99feaca37806f9eac152ebcfaf
         with:
           module: python_template_cpp
         if: matrix.target == 'native' && runner.os == 'Linux'
 
       - name: Test source distribution
-        uses: actions-ext/python/test-sdist@bf990e4d74d241214e633019febd122150d7d679
+        uses: actions-ext/python/test-sdist@4a303a634e964a99feaca37806f9eac152ebcfaf
         with:
           module: python_template_cpp
         if: matrix.platform.name == 'ubuntu-24.04' && matrix.python.primary
